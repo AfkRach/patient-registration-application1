@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="registration-card">
+            <header class="card-header">
+                <div class="medical-icon" aria-hidden="true">+</div>
+                <div>
+                    <p class="eyebrow">Healthcare Portal</p>
+                    <h1>Patient Registration</h1>
+                </div>
+            </header>
+
+            {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/" class="patient-form">
+                <div class="field full-width">
+                    <label for="name">Patient Name</label>
+                    <input id="name" name="name" type="text" value="{{ form.name if form else '' }}" placeholder="Enter patient name" required>
+                </div>
+
+                <div class="field">
+                    <label for="age">Age</label>
+                    <input id="age" name="age" type="number" min="0" max="120" value="{{ form.age if form else '' }}" placeholder="Enter age" required>
+                </div>
+
+                <div class="field">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="" disabled {% if not form or not form.gender %}selected{% endif %}>Select gender</option>
+                        {% for gender in ['Male', 'Female', 'Other'] %}
+                            <option value="{{ gender }}" {% if form and form.gender == gender %}selected{% endif %}>{{ gender }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field full-width">
+                    <label for="contact">Contact Number</label>
+                    <input id="contact" name="contact" type="tel" value="{{ form.contact if form else '' }}" placeholder="Enter contact number" minlength="7" required>
+                </div>
+
+                <div class="field full-width">
+                    <label for="health">Health Conditions</label>
+                    <textarea id="health" name="health" rows="4" placeholder="Enter conditions, allergies, or medical notes" required>{{ form.health if form else '' }}</textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Submit Registration</button>
+            </form>
+        </section>
+
+        {% if patient %}
+            <section class="details-card" aria-live="polite">
+                <div class="details-heading">
+                    <span class="success-icon">✓</span>
+                    <div>
+                        <p class="eyebrow">Registration Successful</p>
+                        <h2>Patient Details</h2>
+                    </div>
+                </div>
+
+                <dl class="details-list">
+                    <div><dt>Name</dt><dd>{{ patient.name }}</dd></div>
+                    <div><dt>Age</dt><dd>{{ patient.age }}</dd></div>
+                    <div><dt>Gender</dt><dd>{{ patient.gender }}</dd></div>
+                    <div><dt>Contact</dt><dd>{{ patient.contact }}</dd></div>
+                    <div class="full-detail"><dt>Health Conditions</dt><dd>{{ patient.health }}</dd></div>
+                </dl>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
